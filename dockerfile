@@ -1,13 +1,13 @@
-FROM python:3.9-slim
+FROM node:20-slim
 
 WORKDIR /app
 
-COPY requirements.txt .
+COPY package.json .
 
-RUN pip install -r requirements.txt
+RUN npm install
 
-COPY hello.py .
+COPY server.js .
 
 EXPOSE 5000
 
-CMD ["python", "hello.py"]
+CMD ["npm", "start"]
