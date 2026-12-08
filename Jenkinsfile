@@ -3,14 +3,14 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_REPO = 'basmala04/my-app'
+        DOCKERHUB_REPO = 'basmala04/my-node-app'
     }
 
     stages {
 
         stage('Build Docker Image') {
             steps {
-                echo 'Building Docker Image and Installing Requirements'
+                echo 'Building Node.js Docker Image'
 
                 sh '''
                     docker build \
@@ -26,7 +26,7 @@ pipeline {
 
                 withCredentials([
                     usernamePassword(
-                        credentialsId: 'dockerhub',
+                        credentialsId: 'dockerhub-credentials',
                         usernameVariable: 'DOCKER_USER',
                         passwordVariable: 'DOCKER_TOKEN'
                     )
@@ -45,21 +45,20 @@ pipeline {
             }
         }
 
-        stage('Run Python Application') {
+        stage('Run Node.js Application') {
             steps {
-                echo 'Starting Python Application'
+                echo 'Starting Node.js Application'
 
                 sh '''
-                    docker rm -f hello-python-app || true
+                    docker rm -f node-app || true
 
                     docker run -d \
-                    --name hello-python-app \
+                    --name node-app \
                     --restart unless-stopped \
-                    -p 5000:5000 \
+                    -p 5001:5000 \
                     $DOCKERHUB_REPO:latest
                 '''
             }
         }
-
     }
 }
