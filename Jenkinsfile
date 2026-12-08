@@ -3,14 +3,14 @@ pipeline {
     agent any
 
     environment {
-        DOCKERHUB_REPO = 'basmala04/my-app'
+        DOCKERHUB_REPO = 'basmala04/my-nginx-app'
     }
 
     stages {
 
         stage('Build Docker Image') {
             steps {
-                echo 'Building Docker Image and Installing Requirements'
+                echo 'Building Nginx Docker Image'
 
                 sh '''
                     docker build \
@@ -45,21 +45,20 @@ pipeline {
             }
         }
 
-        stage('Run Python Application') {
+        stage('Run Nginx Application') {
             steps {
-                echo 'Starting Python Application'
+                echo 'Starting Nginx Application'
 
                 sh '''
-                    docker rm -f hello-python-app || true
+                    docker rm -f nginx-app || true
 
                     docker run -d \
-                    --name hello-python-app \
+                    --name nginx-app \
                     --restart unless-stopped \
-                    -p 5000:5000 \
+                    -p 5002:80 \
                     $DOCKERHUB_REPO:latest
                 '''
             }
         }
-
     }
 }
