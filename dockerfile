@@ -1,13 +1,8 @@
-FROM python:3.9-slim
 
-WORKDIR /app
+FROM nginx:alpine
 
-COPY requirements.txt .
+COPY index.html /usr/share/nginx/html/index.html
 
-RUN pip install -r requirements.txt
+COPY nginx.conf /etc/nginx/nginx.conf
 
-COPY hello.py .
-
-EXPOSE 5000
-
-CMD ["python", "hello.py"]
+EXPOSE 80
